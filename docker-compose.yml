@@ -1,0 +1,31 @@
+services:
+  discloud-bot:
+    build: .
+    container_name: discloud-bot
+    environment:
+      - DISCORD_TOKEN=${DISCORD_TOKEN}
+      - DB_CLIENT=${DB_CLIENT}
+      - PGHOST=${PGHOST}
+      - PGUSER=${PGUSER}
+      - PGPASSWORD=${PGPASSWORD}
+      - PGDATABASE=${PGDATABASE}
+      - PGPORT=${PGPORT}
+    volumes:
+      - .:/app
+    restart: unless-stopped
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:15
+    container_name: discloud-postgres
+    environment:
+      - POSTGRES_USER=${PGUSER}
+      - POSTGRES_PASSWORD=${PGPASSWORD}
+      - POSTGRES_DB=${PGDATABASE}
+    volumes:
+      - discloud_pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  discloud_pgdata:
